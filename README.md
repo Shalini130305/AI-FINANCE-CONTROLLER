@@ -1,0 +1,201 @@
+# AI Finance Controller 🚀
+
+An intelligent, full-stack financial management & analytics web application built for businesses to track revenue, expenses, budgets, cash flow, and identify financial anomalies using machine learning.
+
+![AI Finance Controller Overview](https://img.shields.io/badge/Status-Production--Ready-emerald) ![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20FastAPI%20%7C%20Scikit--Learn%20%7C%20Tailwind-indigo)
+
+---
+
+## 🌟 Key Features
+
+### 1. Executive Dashboard
+- Real-time **Total Revenue**, **Total Expenses**, **Net Profit**, and **Operating Cash Flow** metrics.
+- Interactive **Revenue vs Expense trends** and **Category Distribution** charts powered by Recharts.
+- Composite **Financial Health Score (0-100)** evaluating profit margins, budget adherence, and anomaly ratios.
+- Urgent **AI Anomaly Alert Banners** and Recent Transactions table.
+
+### 2. Transaction Management
+- Comprehensive search, category filtering, transaction type filtering, sorting, and pagination.
+- Full CRUD capabilities (Add, Edit, Delete transactions).
+- Drag-and-drop **CSV File Import** with auto-categorization and instant ML anomaly re-evaluation.
+- Export transactions to standard CSV format.
+
+### 3. AI Financial Intelligence & Machine Learning
+- **Anomaly Detection**: Scikit-Learn `IsolationForest` combined with Z-Score statistical analysis per category to highlight unoptimized spikes or suspicious expenses.
+- **Time-Series Forecasting**: Ridge/Linear regression predictive model for 3-month expense, revenue, and cash flow projections.
+- **Executive Monthly Summary**: Natural language financial summary generator.
+- **Cost-Saving Recommendations**: Actionable items highlighting high-growth categories and vendor consolidation savings.
+
+### 4. Budget Management
+- Category spending limits (Monthly / Yearly).
+- Real-time visual progress bars with remaining budget metrics.
+- Status indicators (**On Track**, **Warning >= 80%**, **Over Budget >= 100%**).
+- Automated budget overrun alert notifications.
+
+### 5. Financial Reports Engine
+Generate exportable & print-ready statements:
+- **Profit & Loss (P&L) Statement**
+- **Expense Breakdown Report**
+- **Revenue Analysis Report**
+- **Cash Flow Statement**
+- **Budget vs Actual Variance Report**
+Filterable by start date, end date, and category.
+
+### 6. Conversational AI Finance Copilot
+Interactive conversational assistant answering natural language questions using live database records:
+- *"How much did I spend this month?"*
+- *"Which category has the highest expenses?"*
+- *"Why did my expenses increase this month?"*
+- *"How can I reduce my expenses?"*
+- *"Predict my expenses for next month."*
+- *"Give me a summary of my financial performance."*
+
+### 7. Modern Fintech UI/UX
+- Light and Dark theme toggle with local storage persistence.
+- Sleek glassmorphic card aesthetic with Tailwind CSS.
+- One-click **Seed Sample Data** feature populating a realistic 12-month business transaction dataset.
+
+---
+
+## 🛠 Technology Stack
+
+### Frontend
+- **Framework**: React.js 18 (Vite)
+- **Styling**: Tailwind CSS v4, Lucide Icons, Glassmorphism design tokens
+- **Data Visualization**: Recharts
+- **HTTP Client**: Axios with JWT interceptors
+
+### Backend
+- **Framework**: Python 3.12, FastAPI, Uvicorn
+- **ORM & Database**: SQLAlchemy (SQLite by default, PostgreSQL supported via `DATABASE_URL`)
+- **Authentication**: JWT Tokens (PyJWT, Passlib with bcrypt)
+
+### AI / ML Engine
+- **Scikit-Learn**: `IsolationForest` for unsupervised anomaly detection & `Ridge` Regression for time-series forecasting.
+- **Pandas & NumPy**: High-performance transaction aggregation & data matrix computations.
+
+---
+
+## 📂 Project Structure
+
+```
+ai-finance-controller/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/       # UI Components (KPI Cards, Modals, Banners, Layout)
+│   │   ├── context/          # Auth & Theme State Providers
+│   │   ├── pages/            # Dashboard, Transactions, Budgets, Insights, Reports, AI Assistant, Settings
+│   │   ├── services/         # Axios API Services
+│   │   ├── App.jsx           # App Routing & Provider Wrappers
+│   │   └── index.css         # Tailwind & Modern Theme CSS
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── app/
+│   │   ├── ai/               # ML Anomaly Detector, Forecaster & Financial Advisor
+│   │   ├── database/         # SQLAlchemy session setup
+│   │   ├── models/           # Database & Pydantic Schema models
+│   │   ├── routes/           # REST API Endpoints (Auth, Transactions, Budgets, Dashboard, Reports, Insights, AI)
+│   │   └── main.py           # FastAPI Entrypoint
+│   ├── requirements.txt
+│   └── .env
+│
+├── data/
+│   └── sample_transactions.csv  # 12-month realistic business transaction dataset
+│
+└── README.md
+```
+
+---
+
+## 🚀 Quick Setup & Installation Guide
+
+### Prerequisites
+- Python 3.10+
+- Node.js v18+ & npm
+
+---
+
+### Step 1: Start Backend Server (FastAPI)
+
+1. Open terminal and navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+
+2. Create virtual environment (optional) & install Python dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the FastAPI dev server:
+   ```bash
+   uvicorn app.main:app --reload --port 8000
+   ```
+   The backend API will run at `http://localhost:8000`. You can inspect interactive OpenAPI documentation at `http://localhost:8000/docs`.
+
+---
+
+### Step 2: Start Frontend Application (Vite + React)
+
+1. Open a new terminal tab and navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+
+2. Install Node dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the Vite dev server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
+
+---
+
+## 🔑 Authentication & Demo Testing
+
+When launching the app for the first time:
+1. Click **"Launch Demo Dashboard with Sample Data"** on the Sign-In page to instantly seed 12 months of realistic business transactions.
+2. Alternatively, register a new account and click **"Seed Sample Data"** in the top navigation bar.
+
+---
+
+## 📡 REST API Documentation Reference
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register new business user account |
+| `POST` | `/api/auth/login` | Authenticate user & return JWT token |
+| `GET` | `/api/auth/me` | Fetch active authenticated user profile |
+| `GET` | `/api/dashboard` | Consolidated metrics, trends, KPIs, and recent activity |
+| `GET` | `/api/transactions` | Query transactions with search, category, type, and date filters |
+| `POST` | `/api/transactions` | Create new income or expense transaction |
+| `PUT` | `/api/transactions/{id}` | Update existing transaction |
+| `DELETE` | `/api/transactions/{id}` | Delete transaction |
+| `POST` | `/api/transactions/import-csv` | Upload & process financial CSV file |
+| `POST` | `/api/transactions/seed` | Seed default 12-month transaction dataset |
+| `GET` | `/api/budgets` | Fetch category spending limits & remaining balances |
+| `POST` | `/api/budgets` | Create or update category budget limit |
+| `DELETE` | `/api/budgets/{id}` | Remove category budget limit |
+| `GET` | `/api/reports` | Generate P&L, Expense, Revenue, Cash Flow, or Budget vs Actual reports |
+| `GET` | `/api/insights` | ML Anomaly detection, health score, 3-month forecast, and cost savings |
+| `POST` | `/api/ai/analyze` | Trigger deep AI anomaly & forecast re-evaluation |
+| `POST` | `/api/ai/chat` | Conversational query interface for financial copilot |
+
+---
+
+## 🔮 Future Enhancements
+- Integration with Plaid API for automated live bank feed sync.
+- Multi-currency conversion via real-time exchange rates API.
+- Role-based access control (RBAC) for finance team members & auditors.
+
+---
+
+## 📄 License
+MIT License. Built for enterprise financial analytics and portfolio demonstration.

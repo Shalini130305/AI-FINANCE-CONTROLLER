@@ -1,0 +1,45 @@
+date,type,category,amount,payment_method,description
+2026-08-18,expense,Cloud Infrastructure,1250.00,Credit Card,AWS Monthly Server Hosting & Cloud Storage
+2026-08-15,income,Client Retainer,15500.00,Bank Transfer,Enterprise Software Development Services - Client Acme Corp
+2026-08-14,expense,Software Licenses,499.00,Credit Card,GitHub Enterprise & Figma Organization Subscriptions
+2026-08-12,expense,Marketing & Ads,3200.00,Credit Card,Google Search Ads & LinkedIn B2B Lead Gen Campaign
+2026-08-10,income,Product Sales,8400.00,Stripe,SaaS Monthly Subscription Recurring Revenue
+2026-08-08,expense,Office Supplies,125.50,Debit Card,Ergonomic Accessories & Whiteboard Supplies
+2026-08-05,expense,Salaries & Payroll,24500.00,Bank Transfer,Engineering & Product Team Monthly Payroll
+2026-08-03,expense,Legal & Accounting,1500.00,Bank Transfer,Quarterly Tax Advisory & Compliance Services
+2026-08-01,income,Consulting,4200.00,Bank Transfer,AI System Architecture Strategy Consulting
+2026-07-28,expense,Cloud Infrastructure,4850.00,Credit Card,UNUSUAL SURGE: Unoptimized Database Analytics Query Cloud Billing Spike
+2026-07-25,income,Client Retainer,15500.00,Bank Transfer,Enterprise Software Development Services - Client Acme Corp
+2026-07-20,expense,Software Licenses,499.00,Credit Card,GitHub Enterprise & Figma Subscriptions
+2026-07-18,expense,Marketing & Ads,2800.00,Credit Card,Meta & Google Ad Campaigns
+2026-07-15,income,Product Sales,7900.00,Stripe,SaaS Monthly Subscription Recurring Revenue
+2026-07-10,expense,Travel & Dining,1850.00,Credit Card,Tech Summit Executive Travel & Client Dinner
+2026-07-05,expense,Salaries & Payroll,24500.00,Bank Transfer,Engineering & Product Team Monthly Payroll
+2026-07-02,expense,Office Rent,3500.00,Bank Transfer,Co-working HQ Office Lease
+2026-06-28,expense,Equipment & Hardware,6400.00,Credit Card,UNUSUAL EXPENSE: High-end AI Training Workstations (M3 Max MacBooks)
+2026-06-25,income,Client Retainer,15500.00,Bank Transfer,Enterprise Software Development Services - Client Acme Corp
+2026-06-22,expense,Software Licenses,1200.00,Credit Card,Annual JetBrains & OpenAI API Team Tokens
+2026-06-18,expense,Marketing & Ads,3500.00,Credit Card,Mid-year Brand Refresh & PR Agency Retainer
+2026-06-15,income,Product Sales,8100.00,Stripe,SaaS Monthly Subscription Recurring Revenue
+2026-06-05,expense,Salaries & Payroll,24500.00,Bank Transfer,Engineering & Product Team Monthly Payroll
+2026-06-01,expense,Office Rent,3500.00,Bank Transfer,Co-working HQ Office Lease
+2026-05-28,expense,Cloud Infrastructure,1180.00,Credit Card,AWS Monthly Infrastructure
+2026-05-25,income,Client Retainer,15500.00,Bank Transfer,Enterprise Software Development Services - Client Acme Corp
+2026-05-20,expense,Software Licenses,499.00,Credit Card,SaaS Subscriptions
+2026-05-15,income,Product Sales,7600.00,Stripe,SaaS Monthly Subscription Recurring Revenue
+2026-05-12,expense,Marketing & Ads,2500.00,Credit Card,Google Ads Campaign
+2026-05-05,expense,Salaries & Payroll,24000.00,Bank Transfer,Engineering Team Payroll
+2026-05-01,expense,Office Rent,3500.00,Bank Transfer,Co-working HQ Office Lease
+2026-04-28,expense,Cloud Infrastructure,1120.00,Credit Card,AWS Monthly Infrastructure
+2026-04-25,income,Client Retainer,15000.00,Bank Transfer,Enterprise Software Services
+2026-04-20,expense,Software Licenses,499.00,Credit Card,Software Subscriptions
+2026-04-15,income,Product Sales,7200.00,Stripe,SaaS Monthly Subscription Recurring Revenue
+2026-04-10,expense,Marketing & Ads,2400.00,Credit Card,Digital Marketing
+2026-04-05,expense,Salaries & Payroll,24000.00,Bank Transfer,Engineering Team Payroll
+2026-04-01,expense,Office Rent,3500.00,Bank Transfer,Co-working HQ Office Lease
+2026-03-28,expense,Cloud Infrastructure,1100.00,Credit Card,AWS Infrastructure
+2026-03-25,income,Client Retainer,15000.00,Bank Transfer,Enterprise Client Retainer
+2026-03-20,expense,Software Licenses,499.00,Credit Card,Software Subscriptions
+2026-03-15,income,Product Sales,6800.00,Stripe,SaaS Recurring Revenue
+2026-03-05,expense,Salaries & Payroll,23500.00,Bank Transfer,Payroll
+2026-03-01,expense,Office Rent,3500.00,Bank Transfer,Co-working HQ Office Lease
