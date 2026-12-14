@@ -1,11 +1,35 @@
 import os
+from sqlalchemy import inspect, text
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database.session import engine, Base
 from app.routes import auth, transactions, budgets, dashboard, reports, insights, ai
 
-# Create DB tables
+# Create missing tables first. create_all does not add columns to existing SQLite tables.
 Base.metadata.create_all(bind=engine)
+
+
+def migrate_local_sqlite_schema():
+    """Add user profile columns introduced after the original local DB was created."""
+    if engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(engine)
+    if "users" not in inspector.get_table_names():
+        return
+
+    existing_columns = {column["name"] for column in inspector.get_columns("users")}
+    migrations = {
+        "company_name": "ALTER TABLE users ADD COLUMN company_name VARCHAR",
+        "currency": "ALTER TABLE users ADD COLUMN currency VARCHAR DEFAULT 'USD'",
+    }
+    with engine.begin() as connection:
+        for column_name, statement in migrations.items():
+            if column_name not in existing_columns:
+                connection.execute(text(statement))
+
+
+migrate_local_sqlite_schema()
 
 app = FastAPI(
     title="AI Finance Controller API",
@@ -14,7 +38,6 @@ app = FastAPI(
 )
 
 # Configure trusted frontend origins via CORS_ORIGINS (comma-separated).
-# Local development defaults are intentionally limited to Vite localhost origins.
 allowed_origins = [
     origin.strip()
     for origin in os.getenv(
@@ -32,7 +55,6 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
-# Include routers
 app.include_router(auth.router)
 app.include_router(transactions.router)
 app.include_router(budgets.router)
