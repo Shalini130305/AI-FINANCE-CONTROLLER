@@ -2,11 +2,24 @@
 
 An intelligent, full-stack financial management & analytics web application built for businesses to track revenue, expenses, budgets, cash flow, and identify financial anomalies using machine learning.
 
-## 💻 Open the Website Locally
+## 💻 Run the App Locally
+
+<details>
+<summary><strong>▶ Open AI Finance Controller (localhost:5173)</strong></summary>
 
 [**Open AI Finance Controller**](http://localhost:5173)
 
-> This link opens the app on your own computer only. First start the backend and frontend using the instructions below. Keep the frontend development server running while opening the link.
+> This opens the app on your own Mac only. It does not start the servers automatically. Start both the backend and frontend using the commands below, then click the link.
+
+</details>
+
+**Local service links**
+- [Frontend application](http://localhost:5173)
+- [Backend API](http://localhost:8000)
+- [Interactive API documentation](http://localhost:8000/docs)
+- [Backend health check](http://localhost:8000/api/health)
+
+> Keep both Terminal windows running while using the application. These localhost links are not public deployment links and will not work for other people on their devices.
 
 ![AI Finance Controller Overview](https://img.shields.io/badge/Status-Production--Ready-emerald) ![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20FastAPI%20%7C%20Scikit--Learn%20%7C%20Tailwind-indigo)
 
@@ -124,51 +137,47 @@ ai-finance-controller/
 
 ---
 
-### Step 1: Start Backend Server (FastAPI)
+### Step 1: Start Backend Server (FastAPI) — Terminal 1
 
-1. Open terminal and navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
+From the repository root, run:
 
-2. Create virtual environment (optional) & install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
 
-3. Run the FastAPI dev server:
-   ```bash
-   uvicorn app.main:app --reload --port 8000
-   ```
-   The backend API will run at `http://localhost:8000`. You can inspect interactive OpenAPI documentation at `http://localhost:8000/docs`.
+The backend API runs at [http://localhost:8000](http://localhost:8000). Check the interactive API documentation at [http://localhost:8000/docs](http://localhost:8000/docs).
 
----
+Keep this Terminal window open.
 
-### Step 2: Start Frontend Application (Vite + React)
+### Step 2: Start Frontend Application (Vite + React) — Terminal 2
 
-1. Open a new terminal tab and navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
+Open a **new Terminal window**. From the repository root, run:
 
-2. Install Node dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-3. Start the Vite dev server:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser.
+Open the application at [http://localhost:5173](http://localhost:5173).
+
+Keep this Terminal window open too. To stop either server, press `Ctrl + C` in its Terminal.
 
 ---
 
-## 🔑 Authentication & Demo Testing
+## 🔑 Authentication & Testing
 
-When launching the app for the first time:
-1. Click **"Launch Demo Dashboard with Sample Data"** on the Sign-In page to instantly seed 12 months of realistic business transactions.
-2. Alternatively, register a new account and click **"Seed Sample Data"** in the top navigation bar.
+1. Open the local frontend at [http://localhost:5173](http://localhost:5173).
+2. Create an account using the registration form, or sign in with an account you have already created.
+3. After signing in, verify the dashboard, transactions, budgets, reports, insights, and AI assistant.
+4. Use **Seed Sample Data** only if that option is available in the running application and you want sample transactions.
+
+> The application must have both local servers running. Do not commit passwords, API keys, or local `.env` files to GitHub.
 
 ---
 
