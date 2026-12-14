@@ -31,7 +31,14 @@ const Register = ({ onSwitchToLogin }) => {
       });
     } catch (err) {
       const detail = err.response?.data?.detail;
-      setError(typeof detail === 'string' ? detail : 'Account creation failed. Please check your details and try again.');
+      const message = Array.isArray(detail)
+        ? detail.map((item) => item.msg || JSON.stringify(item)).join(' ')
+        : typeof detail === 'string'
+          ? detail
+          : err.response
+            ? `Request failed (HTTP ${err.response.status}). Please check the backend terminal for the exact database error.`
+            : 'Cannot reach the backend. Make sure the API is running at http://localhost:8000.'; 
+      setError(message);
     } finally {
       setLoading(false);
     }
