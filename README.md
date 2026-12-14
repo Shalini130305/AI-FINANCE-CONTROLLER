@@ -2,6 +2,12 @@
 
 An intelligent, full-stack financial management & analytics web application built for businesses to track revenue, expenses, budgets, cash flow, and identify financial anomalies using machine learning.
 
+## 💻 Open the Website Locally
+
+[**Open AI Finance Controller**](http://localhost:5173)
+
+> This link opens the app on your own computer only. First start the backend and frontend using the instructions below. Keep the frontend development server running while opening the link.
+
 ![AI Finance Controller Overview](https://img.shields.io/badge/Status-Production--Ready-emerald) ![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20FastAPI%20%7C%20Scikit--Learn%20%7C%20Tailwind-indigo)
 
 ---
