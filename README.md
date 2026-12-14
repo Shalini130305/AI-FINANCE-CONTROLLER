@@ -110,6 +110,18 @@ ai-finance-controller/
 
 ---
 
+## 🌐 Local Application Links
+
+After starting the frontend and backend using the commands below, open the application here:
+
+- **[Open AI Finance Controller (Frontend)](http://localhost:5173)** — main web application.
+- **[Backend API](http://localhost:8000)** — FastAPI backend status.
+- **[API Documentation (Swagger)](http://localhost:8000/docs)** — interactive API documentation.
+
+> **Note:** These are local development links. They open only on the computer where the servers are running. Start the backend and frontend first; for a public link accessible to everyone, deploy the application to hosting services.
+
+---
+
 ## 🚀 Quick Setup & Installation Guide
 
 ### Prerequisites
