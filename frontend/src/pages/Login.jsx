@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { TrendingUp, Lock, Mail, ArrowRight, Sparkles } from 'lucide-react';
+import { TrendingUp, Lock, Mail, ArrowRight, UserPlus } from 'lucide-react';
 
 const Login = ({ onSwitchToRegister }) => {
-  const { login, seedSampleData } = useAuth();
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -14,36 +14,9 @@ const Login = ({ onSwitchToRegister }) => {
     setError('');
     setLoading(true);
     try {
-      await login(email.trim(), password);
+      await login(email.trim().toLowerCase(), password);
     } catch (err) {
       setError(err.response?.data?.detail || 'Unable to sign in. Please check your email and password.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    setError('');
-    setLoading(true);
-    try {
-      const demoEmail = 'demo@aifinance.com';
-      const demoPass = 'password123';
-      try {
-        await login(demoEmail, demoPass);
-      } catch {
-        const { authService } = await import('../services/api');
-        await authService.register({
-          email: demoEmail,
-          password: demoPass,
-          full_name: 'Demo User',
-          company_name: 'Demo Company',
-          currency: 'USD'
-        });
-        await login(demoEmail, demoPass);
-      }
-      await seedSampleData();
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Demo account could not be opened. Please use your own account or try again.');
     } finally {
       setLoading(false);
     }
@@ -97,18 +70,11 @@ const Login = ({ onSwitchToRegister }) => {
           </button>
         </form>
 
-        <div className="text-center mt-6">
-          <p className="text-sm text-slate-400">New to AI Finance Controller?</p>
-          <button type="button" onClick={onSwitchToRegister} className="mt-2 text-indigo-400 font-bold text-sm hover:text-indigo-300 hover:underline">
+        <div className="border-t border-slate-800 mt-7 pt-6 text-center">
+          <p className="text-sm text-slate-400">Don't have an account yet?</p>
+          <button type="button" onClick={onSwitchToRegister} className="mt-3 w-full py-3 rounded-xl font-bold text-sm bg-slate-800 text-indigo-300 border border-slate-700 hover:bg-slate-700 transition flex items-center justify-center gap-2">
+            <UserPlus className="w-4 h-4" />
             Create your account
-          </button>
-        </div>
-
-        <div className="border-t border-slate-800 mt-7 pt-5">
-          <p className="text-center text-xs text-slate-500 mb-3">Just want to explore first?</p>
-          <button type="button" onClick={handleDemoLogin} disabled={loading} className="w-full py-3 rounded-xl font-semibold text-xs bg-slate-800/70 text-slate-300 border border-slate-700 hover:bg-slate-800 transition flex items-center justify-center gap-2 disabled:opacity-50">
-            <Sparkles className="w-4 h-4 text-indigo-400" />
-            <span>{loading ? 'Please wait...' : 'Try the demo dashboard'}</span>
           </button>
         </div>
       </div>
