@@ -209,5 +209,17 @@ When launching the app for the first time:
 
 ---
 
+## 🔗 Application Links
+
+| Component | Local URL |
+| :--- | :--- |
+| **Frontend Web App** | [Open Frontend](http://localhost:5173) |
+| **Backend API** | [Open Backend](http://localhost:8000) |
+| **API Documentation (Swagger)** | [Open API Docs](http://localhost:8000/docs) |
+
+> **Note:** These localhost links work only on the computer running the application. Start the backend and frontend development servers before opening them. To make the application accessible to everyone, deploy the frontend and backend and replace these with their public URLs.
+
+---
+
 ## 📄 License
 MIT License. Built for enterprise financial analytics and portfolio demonstration.
