@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional, List, Any, Dict
 from datetime import datetime
 
@@ -6,9 +6,9 @@ from datetime import datetime
 # User Schemas
 class UserRegister(BaseModel):
     email: EmailStr
-    password: str
-    full_name: Optional[str] = None
-    company_name: Optional[str] = None
+    password: str = Field(min_length=8, max_length=72)
+    full_name: Optional[str] = Field(default=None, max_length=100)
+    company_name: Optional[str] = Field(default=None, max_length=120)
     currency: Optional[str] = "USD"
 
 
