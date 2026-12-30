@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://ai-finance-controller-api-shalini.onrender.com/api/:path*"
+      "destination": "https://ai-finance-controller-api-rfb4.onrender.com/api/:path*"
     }
   ]
 }
