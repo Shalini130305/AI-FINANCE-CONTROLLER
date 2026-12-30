@@ -2,6 +2,15 @@
 
 An intelligent, full-stack financial management & analytics web application built for businesses to track revenue, expenses, budgets, cash flow, and identify financial anomalies using machine learning.
 
+## 🌐 Live Application
+
+- [**▶ Open AI Finance Controller (Live)**](https://frontend-murex-psi-37.vercel.app)
+- [Live Backend API](https://ai-finance-controller-api-rfb4.onrender.com)
+- [Interactive API Documentation](https://ai-finance-controller-api-rfb4.onrender.com/docs)
+- [Backend Health Check](https://ai-finance-controller-api-rfb4.onrender.com/api/health)
+
+> Hosted with the frontend on Vercel and the API on Render. The free Render instance sleeps after inactivity, so the first request may take up to ~50 seconds to wake up. Register a fresh account to get started.
+
 ## 💻 Run the App Locally
 
 <details>
