@@ -7,7 +7,7 @@ databases:
 
 services:
   - type: web
-    name: ai-finance-controller-api
+    name: ai-finance-controller-api-shalini
     runtime: python
     region: singapore
     plan: free
