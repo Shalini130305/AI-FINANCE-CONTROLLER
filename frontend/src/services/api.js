@@ -86,8 +86,8 @@ export const budgetService = {
 
 // Dashboard Service
 export const dashboardService = {
-  getOverview: async () => {
-    const res = await api.get('/dashboard');
+  getOverview: async (params = {}) => {
+    const res = await api.get('/dashboard', { params });
     return res.data;
   },
 };

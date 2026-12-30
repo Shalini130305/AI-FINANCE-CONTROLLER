@@ -112,8 +112,8 @@ class InsightOut(BaseModel):
 # Dashboard Schemas
 class KPIMetric(BaseModel):
     value: float
-    change_percentage: float
-    trend: str  # 'up' or 'down'
+    change_percentage: Optional[float] = None
+    trend: str = "flat"  # 'up', 'down' or 'flat'
 
 
 class DashboardOverview(BaseModel):
@@ -126,10 +126,15 @@ class DashboardOverview(BaseModel):
     revenue_kpi: KPIMetric
     expense_kpi: KPIMetric
     profit_kpi: KPIMetric
+    cashflow_kpi: Optional[KPIMetric] = None
     monthly_trends: List[Dict[str, Any]]
     category_expenses: List[Dict[str, Any]]
     recent_transactions: List[TransactionOut]
     anomalies_count: int
+    budget_progress: List[Dict[str, Any]] = []
+    budget_month: Optional[str] = None
+    has_budgets: bool = False
+    range_months: Optional[int] = None
 
 
 # AI Chat Schemas

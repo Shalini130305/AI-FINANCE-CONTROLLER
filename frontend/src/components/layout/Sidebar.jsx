@@ -12,24 +12,25 @@ import {
   TrendingUp
 } from 'lucide-react';
 
+export const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'transactions', label: 'Transactions', icon: Receipt },
+  { id: 'budgets', label: 'Budgets', icon: PieChart },
+  { id: 'insights', label: 'AI Insights', icon: BrainCircuit },
+  { id: 'reports', label: 'Reports', icon: FileSpreadsheet },
+  { id: 'assistant', label: 'AI Assistant', icon: Bot, isHighlight: true },
+  { id: 'settings', label: 'Settings', icon: Settings },
+];
+
 const Sidebar = ({ activeTab, setActiveTab, anomaliesCount = 0 }) => {
-  const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'transactions', label: 'Transactions', icon: Receipt },
-    { id: 'budgets', label: 'Budgets', icon: PieChart },
-    { 
-      id: 'insights', 
-      label: 'AI Insights', 
-      icon: BrainCircuit, 
-      badge: anomaliesCount > 0 ? anomaliesCount : null 
-    },
-    { id: 'reports', label: 'Reports', icon: FileSpreadsheet },
-    { id: 'assistant', label: 'AI Assistant', icon: Bot, isHighlight: true },
-    { id: 'settings', label: 'Settings', icon: Settings },
-  ];
+  const navItems = NAV_ITEMS.map((item) =>
+    item.id === 'insights'
+      ? { ...item, badge: anomaliesCount > 0 ? anomaliesCount : null }
+      : item
+  );
 
   return (
-    <aside className="w-64 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col h-screen sticky top-0 transition-colors duration-200 z-30">
+    <aside className="hidden lg:flex w-64 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex-col h-screen sticky top-0 transition-colors duration-200 z-30">
       {/* Brand Header */}
       <div className="p-6 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">

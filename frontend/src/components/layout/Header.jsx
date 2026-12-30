@@ -72,20 +72,20 @@ const Header = ({ activeTab, onRefresh }) => {
   };
 
   return (
-    <header className="bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 px-8 py-4 sticky top-0 z-20 transition-colors duration-200">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <header className="bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 sticky top-0 z-20 transition-colors duration-200">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         {/* Page Titles */}
-        <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+        <div className="min-w-0">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
             {pageInfo.title}
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             {pageInfo.subtitle}
           </p>
         </div>
 
         {/* Top Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {/* Toast Notification */}
           {toastMsg && (
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold animate-fade-in">
@@ -102,7 +102,7 @@ const Header = ({ activeTab, onRefresh }) => {
             title="Populate 12-month sample dataset"
           >
             <Database className={`w-3.5 h-3.5 text-indigo-500 ${isSeeding ? 'animate-spin' : ''}`} />
-            <span>{isSeeding ? 'Seeding Data...' : 'Seed Sample Data'}</span>
+            <span className="hidden sm:inline">{isSeeding ? 'Seeding Data...' : 'Seed Sample Data'}</span>
           </button>
 
           {/* Trigger AI Analysis Button */}
@@ -112,7 +112,7 @@ const Header = ({ activeTab, onRefresh }) => {
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-500/20 hover:from-indigo-500 hover:to-indigo-400 transition disabled:opacity-50"
           >
             <Sparkles className={`w-3.5 h-3.5 ${isAnalyzing ? 'animate-spin' : ''}`} />
-            <span>{isAnalyzing ? 'Analyzing...' : 'Run AI Analysis'}</span>
+            <span className="hidden sm:inline">{isAnalyzing ? 'Analyzing...' : 'Run AI Analysis'}</span>
           </button>
 
           {/* Theme Switcher */}

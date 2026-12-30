@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 
-import Sidebar from './components/layout/Sidebar';
+import Sidebar, { NAV_ITEMS } from './components/layout/Sidebar';
 import Header from './components/layout/Header';
 
 import Login from './pages/Login';
@@ -80,10 +80,35 @@ const MainLayout = () => {
           onRefresh={triggerRefresh}
         />
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto pb-20 lg:pb-0">
           {renderContent()}
         </main>
       </div>
+
+      {/* Mobile bottom navigation */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
+        <div className="flex items-stretch overflow-x-auto px-1 py-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex-1 min-w-[68px] flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-[10px] font-semibold transition ${
+                  isActive
+                    ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span className="whitespace-nowrap">{item.label.replace('AI ', '')}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 };
