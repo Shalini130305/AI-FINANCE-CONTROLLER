@@ -37,10 +37,12 @@ An intelligent, full-stack financial management & analytics web application buil
 ## 🌟 Key Features
 
 ### 1. Executive Dashboard
-- Real-time **Total Revenue**, **Total Expenses**, **Net Profit**, and **Operating Cash Flow** metrics.
-- Interactive **Revenue vs Expense trends** and **Category Distribution** charts powered by Recharts.
+- Real-time **Total Revenue**, **Total Expenses**, **Net Profit**, and **Operating Cash Flow** metrics with true month-over-month changes.
+- **Date range filter** (last 3 / 6 / 12 months or all time) that updates KPIs, charts, budgets, and recent transactions together.
+- Interactive **Revenue vs Expense trends** with a profit line, plus a **Category Distribution** donut chart with percentage labels.
+- **Budget Progress** card comparing this month's spending against monthly limits with over-budget warnings.
 - Composite **Financial Health Score (0-100)** evaluating profit margins, budget adherence, and anomaly ratios.
-- Urgent **AI Anomaly Alert Banners** and Recent Transactions table.
+- Urgent **AI Anomaly Alert Banners**, Recent Transactions table, loading skeletons, empty states, and mobile navigation.
 
 ### 2. Transaction Management
 - Comprehensive search, category filtering, transaction type filtering, sorting, and pagination.
