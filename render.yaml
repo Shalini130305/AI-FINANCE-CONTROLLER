@@ -1,3 +1,10 @@
+databases:
+  - name: ai-finance-controller-db
+    databaseName: ai_finance_controller
+    user: ai_finance
+    plan: free
+    region: singapore
+
 services:
   - type: web
     name: ai-finance-controller-api
@@ -12,7 +19,9 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: ai-finance-controller-db
+          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
